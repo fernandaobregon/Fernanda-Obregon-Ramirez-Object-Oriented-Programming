@@ -37,7 +37,9 @@ class POST:
         self.content = content
         self.author = author
         self.reactions = reactions 
-  
+
+    def show_post(self):
+        print(f"{self.title}: {self.content}")
 
 class COMMENTS:
     def __init__(self, author, content, post):
@@ -45,11 +47,17 @@ class COMMENTS:
         self.content = content
         self.post = post
 
+    def show_comment(self):
+        print(f"Comment by {self.author.name}: {self.content}")
+
 class MESSAGE:
     def __init__(self, sender, receiver, content):
         self.sender = sender
         self.receiver = receiver
         self.content = content
+
+    def show_message(self):
+        print(f"Message from {self.sender.name} to {self.receiver.name}: {self.content}")
 
 user1 = USER("Fer", 19, "fer@example.com", "password1")
 user2 = USER("Maria", 20, "maria@example.com", "password2")
