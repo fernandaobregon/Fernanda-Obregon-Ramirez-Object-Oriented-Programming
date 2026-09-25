@@ -3,4 +3,4 @@ class USER:
         self.id=id_user
         self.name= name
     def show_user_info(self):
-        return f"{self.id}" - {self.name}
+        return f"{self.id}- {self.name}"

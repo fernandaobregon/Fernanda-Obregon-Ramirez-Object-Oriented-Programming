@@ -7,3 +7,5 @@ class BOOK:
         self.available = True
     def show_book_info(self):
         return f"{self.id} - {self.name} - {self.author}"
+
+        
