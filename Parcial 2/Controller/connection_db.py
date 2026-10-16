@@ -2,33 +2,38 @@ import mysql.connector
 from mysql.connector import Error
 from Controller.config import DB_config
 
+
 class Database_connection:
     def __init__(self):
-         self.config = DB_config
+        self.config = DB_config
 
     def get_connection(self):
+        return mysql.connector.connect(**self.config)
+
+    def _execute(self, query, params=(), write=False):
+        connection = None
+        cursor = None
         try:
-            conexion = mysql.connector.connect(**self.config)
-            if conexion.is_connected():
-                return conexion
-        except Error as e:
-            print(f"Error al conectar con MySQL: {e}")
+            connection = self.get_connection()
+            cursor = connection.cursor(dictionary=True)
+            cursor.execute(query, params)
+            if write:
+                connection.commit()
+                return cursor.lastrowid
+            return cursor.fetchall()
+        except Error as error:
+            if connection and write:
+                connection.rollback()
+            print(f"Error de MySQL: {error}")
             return None
+        finally:
+            if cursor:
+                cursor.close()
+            if connection:
+                connection.close()
 
     def ejecutar_consulta(self, query, params=()):
-            conexion = self.get_connection()
-            if not conexion:
-                return None
-            
-            cursor = conexion.cursor(dictionary=True)
-            try:
-                cursor.execute(query, params)
-                resultados = cursor.fetchall()
-                return resultados
-            except Error as e:
-                print(f"Error en la consulta SQL: {e}")
-                return None
-            finally:
-                if conexion.is_connected():
-                    cursor.close()
-                    conexion.close()
+        return self._execute(query, params)
+
+    def ejecutar_cambio(self, query, params=()):
+        return self._execute(query, params, write=True)

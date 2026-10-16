@@ -3,5 +3,6 @@ DB_config = {
     'user': 'root',
     'password': '',
     'database': 'login_system_db',
-    "port": 3306
+    "port": 3306,
+    "connection_timeout": 5
     }
