@@ -8,15 +8,15 @@ class LoginView:
 
         # PERSONALIZAR 1:
         # Cambia el título de la ventana.
-        self.root.title("Sistema de acceso")
+        self.root.title("Lab 08 | Fernanda Obregón")
 
         # PERSONALIZAR 2:
         # Modifica el ancho y alto de la ventana.
-        self.root.geometry("420x350")
+        self.root.geometry("460x390")
 
         # PERSONALIZAR 3:
         # Cambia el color de fondo.
-        self.root.configure(bg="#EAF2F8")
+        self.root.configure(bg="#F3EEFA")
 
         self.root.resizable(False, False)
 
@@ -24,10 +24,10 @@ class LoginView:
         # Cambia el texto, la fuente y los colores del título.
         self.titulo = tk.Label(
             root,
-            text="INICIAR SESIÓN",
-            font=("Arial", 20, "bold"),
-            bg="#EAF2F8",
-            fg="#154360"
+            text="BIENVENIDA",
+            font=("Segoe UI", 20, "bold"),
+            bg="#F3EEFA",
+            fg="#4A235A"
         )
         self.titulo.pack(pady=20)
 
@@ -35,9 +35,9 @@ class LoginView:
         # Modifica el texto y la apariencia de las etiquetas.
         self.lbl_email = tk.Label(
             root,
-            text="Correo electrónico:",
-            font=("Arial", 11),
-            bg="#EAF2F8"
+            text="Tu correo electrónico:",
+            font=("Segoe UI", 11),
+            bg="#F3EEFA"
         )
         self.lbl_email.pack()
 
@@ -45,24 +45,24 @@ class LoginView:
         # Cambia el ancho, la fuente y otros atributos del campo.
         self.entry_email = tk.Entry(
             root,
-            width=35,
-            font=("Arial", 11)
+            width=32,
+            font=("Segoe UI", 11)
         )
         self.entry_email.pack(pady=5)
 
         self.lbl_password = tk.Label(
             root,
             text="Contraseña:",
-            font=("Arial", 11),
-            bg="#EAF2F8"
+            font=("Segoe UI", 11),
+            bg="#F3EEFA"
         )
         self.lbl_password.pack()
 
         # El atributo show oculta los caracteres al escribir.
         self.entry_password = tk.Entry(
             root,
-            width=35,
-            font=("Arial", 11),
+            width=32,
+            font=("Segoe UI", 11),
             show="*"
         )
         self.entry_password.pack(pady=5)
@@ -71,11 +71,11 @@ class LoginView:
         # Cambia el texto, color, tamaño y fuente del botón.
         self.btn_login = tk.Button(
             root,
-            text="Ingresar",
-            width=20,
-            bg="#2874A6",
+            text="Entrar a mi cuenta",
+            width=24,
+            bg="#7D3C98",
             fg="white",
-            font=("Arial", 11, "bold"),
+            font=("Segoe UI", 11, "bold"),
             cursor="hand2"
         )
         self.btn_login.pack(pady=15)
@@ -84,11 +84,11 @@ class LoginView:
         # Cambia el diseño del botón para abrir el registro.
         self.btn_register = tk.Button(
             root,
-            text="Crear cuenta",
-            width=20,
-            bg="#27AE60",
+            text="Registrarme",
+            width=24,
+            bg="#A569BD",
             fg="white",
-            font=("Arial", 10),
+            font=("Segoe UI", 11, "bold"),
             cursor="hand2"
         )
         self.btn_register.pack()
@@ -108,3 +108,4 @@ class LoginView:
             messagebox.showerror(titulo, mensaje, parent=self.root)
         else:
             messagebox.showinfo(titulo, mensaje, parent=self.root)
+

@@ -1,6 +1,6 @@
 import tkinter as tk
-from tkinter import messagebox
-import views.register_view as register_view
+import re
+from views.register_view import RegisterView
 class Authentication:
 
     def __init__(self, modelo, vista):
@@ -86,7 +86,7 @@ class Authentication:
             )
             return
 
-        if "@" not in email or "." not in email.split("@")[-1]:
+        if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
             self.vista_registro.mostrar_mensaje(
                 "Correo inválido",
                 "Ingresa un correo electrónico válido.",
@@ -99,6 +99,12 @@ class Authentication:
                 "Contraseñas diferentes",
                 "Las contraseñas no coinciden.",
                 "error"
+            )
+            return
+
+        if len(nombre) > 50 or len(email) > 100:
+            self.vista_registro.mostrar_mensaje(
+                "Datos demasiado largos", "Nombre: máximo 50; correo: máximo 100 caracteres.", "error"
             )
             return
 
@@ -121,8 +127,8 @@ class Authentication:
 
         elif resultado == "duplicado":
             self.vista_registro.mostrar_mensaje(
-                "Correo existente",
-                "Ya existe una cuenta con ese correo.",
+                "Cuenta existente",
+                "Ya existe una cuenta con ese nombre o correo.",
                 "error"
             )
 
@@ -145,3 +151,4 @@ class Authentication:
         self.cerrar_registro()
         self.modelo.cerrar()
         self.vista.root.destroy()
+

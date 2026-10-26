@@ -1,5 +1,4 @@
 CREATE DATABASE IF NOT EXISTS login_mvc;
-
 USE login_mvc;
 
 CREATE TABLE IF NOT EXISTS users (
