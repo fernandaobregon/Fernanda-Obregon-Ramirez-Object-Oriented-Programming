@@ -7,15 +7,15 @@ class RegisterView:
 
         # PERSONALIZAR 1:
         # Cambia el título de la ventana.
-        self.ventana.title("Registro de usuarios")
+        self.ventana.title("Lab 08 | Nueva cuenta")
 
         # PERSONALIZAR 2:
         # Modifica las dimensiones de la ventana.
-        self.ventana.geometry("420x440")
+        self.ventana.geometry("460x510")
 
         # PERSONALIZAR 3:
         # Cambia el color de fondo.
-        self.ventana.configure(bg="#E8F8F5")
+        self.ventana.configure(bg="#F3EEFA")
 
         self.ventana.resizable(False, False)
 
@@ -27,10 +27,10 @@ class RegisterView:
         # Cambia el título, la fuente y sus colores.
         self.titulo = tk.Label(
             self.ventana,
-            text="CREAR CUENTA",
-            font=("Arial", 19, "bold"),
-            bg="#E8F8F5",
-            fg="#117864"
+            text="ÚNETE AL SISTEMA",
+            font=("Segoe UI", 19, "bold"),
+            bg="#F3EEFA",
+            fg="#4A235A"
         )
         self.titulo.pack(pady=18)
 
@@ -38,63 +38,63 @@ class RegisterView:
         # Modifica el texto y estilo de las etiquetas.
         self.lbl_nombre = tk.Label(
             self.ventana,
-            text="Nombre completo:",
-            bg="#E8F8F5",
-            font=("Arial", 10)
+            text="Nombre de usuario:",
+            bg="#F3EEFA",
+            font=("Segoe UI", 10)
         )
         self.lbl_nombre.pack()
 
         self.entry_nombre = tk.Entry(
             self.ventana,
-            width=35,
-            font=("Arial", 10)
+            width=32,
+            font=("Segoe UI", 10)
         )
         self.entry_nombre.pack(pady=4)
 
         self.lbl_email = tk.Label(
             self.ventana,
-            text="Correo electrónico:",
-            bg="#E8F8F5",
-            font=("Arial", 10)
+            text="Tu correo electrónico:",
+            bg="#F3EEFA",
+            font=("Segoe UI", 10)
         )
         self.lbl_email.pack()
 
         self.entry_email = tk.Entry(
             self.ventana,
-            width=35,
-            font=("Arial", 10)
+            width=32,
+            font=("Segoe UI", 10)
         )
         self.entry_email.pack(pady=4)
 
         self.lbl_password = tk.Label(
             self.ventana,
             text="Contraseña:",
-            bg="#E8F8F5",
-            font=("Arial", 10)
+            bg="#F3EEFA",
+            font=("Segoe UI", 10)
         )
         self.lbl_password.pack()
 
         self.entry_password = tk.Entry(
             self.ventana,
-            width=35,
+            width=32,
             show="*",
-            font=("Arial", 10)
+            font=("Segoe UI", 10)
         )
         self.entry_password.pack(pady=4)
 
         self.lbl_confirmar = tk.Label(
             self.ventana,
             text="Confirmar contraseña:",
-            bg="#E8F8F5",
-            font=("Arial", 10)
+            bg="#F3EEFA",
+            font=("Segoe UI", 10)
         )
         self.lbl_confirmar.pack()
 
         self.entry_confirmar = tk.Entry(
             self.ventana,
-            width=35,
+            width=32,
             show="*",
-            font=("Arial", 10)
+            font=("Segoe UI", 10)
         )
         self.entry_confirmar.pack(pady=4)
 
@@ -102,11 +102,11 @@ class RegisterView:
         # Cambia el texto, color, fuente y tamaño del botón.
         self.btn_guardar = tk.Button(
             self.ventana,
-            text="Registrar usuario",
-            width=22,
-            bg="#17A589",
+            text="Guardar mi cuenta",
+            width=24,
+            bg="#7D3C98",
             fg="white",
-            font=("Arial", 10, "bold"),
+            font=("Segoe UI", 10, "bold"),
             cursor="hand2"
         )
         self.btn_guardar.pack(pady=12)
@@ -115,7 +115,7 @@ class RegisterView:
         self.btn_cancelar = tk.Button(
             self.ventana,
             text="Cancelar",
-            width=22,
+            width=24,
             command=self.cerrar,
             cursor="hand2"
         )
