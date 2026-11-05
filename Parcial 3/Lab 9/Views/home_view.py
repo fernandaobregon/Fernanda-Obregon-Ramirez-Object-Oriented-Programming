@@ -1,6 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
+
 from Models.products_models import Product
+from Controller.reportes_controller import ReportesController
 
 
 class DashboardVentana:
@@ -8,9 +10,13 @@ class DashboardVentana:
         self.root = root
         self.model = Product()
 
+        self.reportes_controller = ReportesController(
+            self.model, self.root
+        )
+
         self.root.title("StockDesk | Inventario")
-        self.root.geometry("1100x680")
-        self.root.minsize(850, 550)
+        self.root.geometry("1100x720")
+        self.root.minsize(900, 680)
         self.root.resizable(True, True)
         self.root.configure(bg="#eef2f7")
 
@@ -52,6 +58,11 @@ class DashboardVentana:
             "TEntry",
             padding=8,
             fieldbackground="white"
+        )
+
+        estilo.configure(
+            "TCombobox",
+            padding=6
         )
 
         estilo.configure(
@@ -135,7 +146,6 @@ class DashboardVentana:
 
         self.crear_inicio()
         self.crear_inventario()
-
         self.tabs.select(self.products_frame)
 
     def crear_inicio(self):
@@ -147,7 +157,10 @@ class DashboardVentana:
 
         ttk.Label(
             self.inicio_frame,
-            text="Consulta tus productos y registra nuevos artículos.",
+            text=(
+                "Consulta tus productos, registra nuevos artículos "
+                "y exporta tu inventario."
+            ),
             wraplength=650
         ).pack(anchor="w", pady=(0, 25))
 
@@ -185,21 +198,27 @@ class DashboardVentana:
             padx=(0, 20)
         )
 
-        ttk.Label(formulario, text="Nombre:").pack(
-            anchor="w", pady=(8, 6)
-        )
+        ttk.Label(
+            formulario,
+            text="Nombre:"
+        ).pack(anchor="w", pady=(8, 6))
+
         self.entry_nombre = ttk.Entry(formulario, width=25)
         self.entry_nombre.pack(fill="x")
 
-        ttk.Label(formulario, text="Precio ($):").pack(
-            anchor="w", pady=(20, 6)
-        )
+        ttk.Label(
+            formulario,
+            text="Precio ($):"
+        ).pack(anchor="w", pady=(20, 6))
+
         self.entry_precio = ttk.Entry(formulario, width=25)
         self.entry_precio.pack(fill="x")
 
-        ttk.Label(formulario, text="Stock:").pack(
-            anchor="w", pady=(20, 6)
-        )
+        ttk.Label(
+            formulario,
+            text="Stock:"
+        ).pack(anchor="w", pady=(20, 6))
+
         self.entry_stock = ttk.Entry(formulario, width=25)
         self.entry_stock.pack(fill="x")
 
@@ -215,6 +234,35 @@ class DashboardVentana:
             command=self.limpiar_campos
         ).pack(fill="x", pady=5)
 
+        # Controles de exportación.
+        ttk.Separator(
+            formulario,
+            orient="horizontal"
+        ).pack(fill="x", pady=(18, 0))
+
+        ttk.Label(
+            formulario,
+            text="Formato del reporte:"
+        ).pack(anchor="w", pady=(16, 6))
+
+        self.combo_formato = ttk.Combobox(
+            formulario,
+            values=["CSV", "TXT", "JSON", "PDF"],
+            state="readonly",
+            width=22
+        )
+        self.combo_formato.pack(fill="x")
+        self.combo_formato.current(0)
+
+        ttk.Button(
+            formulario,
+            text="Exportar Reporte",
+            command=lambda: self.reportes_controller.generar_reporte(
+                self.combo_formato.get()
+            )
+        ).pack(fill="x", pady=(12, 5))
+
+        # Tabla de productos.
         panel_tabla = ttk.Frame(self.products_frame)
         panel_tabla.grid(row=0, column=1, sticky="nsew")
         panel_tabla.columnconfigure(0, weight=1)
@@ -222,8 +270,11 @@ class DashboardVentana:
 
         barra = ttk.Frame(panel_tabla)
         barra.grid(
-            row=0, column=0, columnspan=2,
-            sticky="ew", pady=(0, 12)
+            row=0,
+            column=0,
+            columnspan=2,
+            sticky="ew",
+            pady=(0, 12)
         )
 
         ttk.Label(
@@ -252,8 +303,12 @@ class DashboardVentana:
         self.tree.heading("precio", text="Precio ($)")
         self.tree.heading("stock", text="Stock")
 
-        self.tree.column("id", width=55, minwidth=45, anchor="center")
-        self.tree.column("nombre", width=250, minwidth=120)
+        self.tree.column(
+            "id", width=55, minwidth=45, anchor="center"
+        )
+        self.tree.column(
+            "nombre", width=250, minwidth=120
+        )
         self.tree.column(
             "precio", width=120, minwidth=90, anchor="e"
         )
@@ -276,7 +331,10 @@ class DashboardVentana:
 
         self.lbl_estado = ttk.Label(panel_tabla, text="")
         self.lbl_estado.grid(
-            row=2, column=0, sticky="w", pady=(12, 0)
+            row=2,
+            column=0,
+            sticky="w",
+            pady=(12, 0)
         )
 
     def cargar_productos(self):
