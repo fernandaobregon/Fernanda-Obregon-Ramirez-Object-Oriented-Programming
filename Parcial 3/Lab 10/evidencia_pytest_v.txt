@@ -1,0 +1,10 @@
+Lab 10 — Automated Testing with pytest
+Ejecución local real desde la carpeta del laboratorio.
+Comando: python -m pytest -v
+Entorno: Python 3.13.5 (Linux), pytest 9.0.2
+Pruebas recopiladas: 49
+Resultado final: 49 passed in 0.12s
+Errores: 0
+Fallos: 0
+
+La captura de consola para entregar se puede obtener ejecutando el comando en Windows.

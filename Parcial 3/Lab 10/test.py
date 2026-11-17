@@ -1,16 +1,22 @@
-#lab 10 unit test
-#research and add below (comments)
-#what the pystest is used for
-"""Pytest is a Python testing framework. It to automatically check that your code does what you expect, so you catch bugs when you change something later. 
-Typical uses:
-Unit tests: verify a single function or class.
-Integration tests: check that several parts work together (code plus a database or an API).
-Regression testing: make sure old bugs don’t come back after changes.
-Testing in CI: run all tests automatically on every push (GitHub Actions, etc.).
-"""
-#and what is required to run it
-"""
-"""
+"""Lab 10 - Investigacion breve sobre pytest.
 
-import pytest
+¿Para que se utiliza pytest?
 
+pytest es un framework de Python que permite automatizar pruebas y verificar
+que las funciones y clases se comporten como esperamos. Se emplea en:
+- Pruebas unitarias: comprobar una clase o metodo individual.
+- Pruebas de integracion: comprobar la colaboracion entre componentes.
+- Pruebas de regresion: detectar errores despues de modificar el programa.
+- Integracion continua: ejecutar pruebas tras cambios en el repositorio.
+
+¿Que se necesita para ejecutarlo?
+
+1. Tener Python 3.8 o una version posterior.
+2. Instalar pytest con el comando: python -m pip install pytest
+3. Crear archivos de pruebas que empiecen por test_ y funciones test_*.
+4. Ejecutar las pruebas con: python -m pytest -v
+5. Verificar que la salida de consola indique PASSED en todos los casos.
+
+Las pruebas ejecutables de esta practica estan en test_app_movil.py.
+Este archivo se conserva solo como apunte de investigacion.
+"""
