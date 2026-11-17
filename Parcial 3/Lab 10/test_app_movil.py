@@ -1,8 +1,3 @@
-"""Pruebas unitarias del Lab 10 usando pytest.
-
-Ejecutar desde esta carpeta con: python -m pytest -v
-"""
-
 import pytest
 
 from app_movil import (

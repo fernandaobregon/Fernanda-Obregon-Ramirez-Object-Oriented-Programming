@@ -1,9 +1,3 @@
-"""Modelo orientado a objetos para administrar perfiles de una aplicacion movil.
-
-Laboratorio 10: pruebas automatizadas con pytest.
-"""
-
-
 class SuscripcionExpiradaError(Exception):
     """Error al intentar utilizar contenido exclusivo sin suscripcion vigente."""
 
